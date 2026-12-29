@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusMate - Collaborative Study Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>FocusMate</h1>
+        <p class="subtitle">Simple study rooms, goals, and Pomodoro timer</p>
+      </div>
+      <form id="nameForm" class="name-form">
+        <label for="userNameInput">Your name:</label>
+        <input type="text" id="userNameInput" maxlength="24" placeholder="Enter name">
+        <button type="submit" class="btn btn-small">Save</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Status message banner -->
+    <p id="statusMsg" class="status-msg" role="status" aria-live="polite" hidden></p>
+
+    <!-- Simple Stats Dashboard -->
+    <section class="card dashboard" aria-label="Study statistics">
+      <h2>Your Progress</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-value" id="statSessions">0</span>
+          <span class="stat-label">Sessions Completed</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="statMinutes">0</span>
+          <span class="stat-label">Total Minutes</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="statDailyStreak">0</span>
+          <span class="stat-label">Daily Streak (days)</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="statWeeklyStreak">0 / 7</span>
+          <span class="stat-label">Active Days (7d)</span>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <h3>Last 7 Days (minutes studied)</h3>
+        <div id="weeklyChart" class="weekly-chart" aria-label="Weekly study minutes chart"></div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <div class="workspace-grid">
+
+      <!-- Left Column: Pomodoro Timer & Study Goals -->
+      <div class="column">
+
+        <section class="card" aria-label="Pomodoro timer">
+          <h2>Pomodoro Timer</h2>
+          <p class="active-context">
+            Room: <strong id="activeRoomLabel">None selected</strong><br>
+            Goal: <strong id="activeGoalLabel">General study</strong>
+          </p>
+
+          <div class="mode-buttons">
+            <button type="button" class="btn btn-mode active" data-mode="focus" data-minutes="25">Focus (25m)</button>
+            <button type="button" class="btn btn-mode" data-mode="short" data-minutes="5">Short Break (5m)</button>
+            <button type="button" class="btn btn-mode" data-mode="long" data-minutes="15">Long Break (15m)</button>
+          </div>
+
+          <div id="timerDisplay" class="timer-display">25:00</div>
+
+          <div class="timer-controls">
+            <button type="button" id="startPauseBtn" class="btn btn-primary">Start</button>
+            <button type="button" id="resetBtn" class="btn">Reset</button>
+            <button type="button" id="completeBtn" class="btn">Mark Done</button>
+          </div>
+          <p class="hint">Tip: "Mark Done" logs the current focus session right away for quick testing.</p>
+        </section>
+
+        <section class="card" aria-label="Study goals">
+          <h2>Study Goals</h2>
+          <form id="goalForm" class="inline-form">
+            <input type="text" id="goalInput" placeholder="What do you want to finish?" maxlength="80">
+            <button type="submit" class="btn btn-primary">Add</button>
+          </form>
+          <p id="goalError" class="error-text" hidden></p>
+          <ul id="goalList" class="item-list"></ul>
+        </section>
+
+      </div>
+
+      <!-- Right Column: Study Rooms -->
+      <div class="column">
+
+        <section class="card" aria-label="Study rooms">
+          <h2>Study Rooms</h2>
+          <form id="roomForm" class="stack-form">
+            <input type="text" id="roomNameInput" placeholder="New room name (e.g. Calculus Prep)" maxlength="40">
+            <input type="text" id="roomTopicInput" placeholder="Subject / topic (optional)" maxlength="50">
+            <button type="submit" class="btn btn-primary">Create Room</button>
+          </form>
+          <p id="roomError" class="error-text" hidden></p>
+          <div id="roomList" class="room-list"></div>
+        </section>
+
+      </div>
+
+    </div>
+
+    <!-- Study History Table -->
+    <section class="card" aria-label="Study history">
+      <div class="section-head">
+        <h2>Study History</h2>
+        <button type="button" id="clearHistoryBtn" class="btn btn-small btn-danger">Clear History</button>
+      </div>
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Date &amp; Time</th>
+              <th>Room</th>
+              <th>Goal</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyHistoryMsg" class="empty-msg">No completed sessions yet. Finish a Focus session to see it here.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>FocusMate — Frontend Web Development Project (HTML, CSS, Vanilla JS &amp; LocalStorage)</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
