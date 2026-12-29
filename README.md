@@ -38,7 +38,7 @@ WebDev-Project/
 
 1. Clone or download this repository:
    ```bash
-   git clone <your-github-repo-url>
+   git clone https://github.com/Neo-Venom/WebDev-Project.git
    cd WebDev-Project
    ```
 2. Open `index.html` directly in any web browser (Chrome, Edge, Firefox).
